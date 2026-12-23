@@ -14,6 +14,12 @@ Turn code snippets into sleek, shareable social media cards—**100% client-side
 - **Custom Controls** — Adjust padding, font size, window title, line numbers, header bar, and drop shadow.
 - **High-Res 2x PNG Export** — Download crisp PNG cards or copy straight to clipboard via the HTML5 Canvas API.
 
+## Privacy & Safety
+
+- **Zero Login Required** — Open the page and start creating immediately.
+- **100% Client-Side & Leak-Proof** — Every snippet you write and every image you import is processed strictly inside your own browser. Nothing is ever uploaded to any server.
+- **No Tracking or Keys** — No accounts, no cookies, no analytics, and no backend APIs.
+
 ## Quick Start
 
 Open `index.html` directly in any modern browser—no build step or `npm install` needed.
