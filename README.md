@@ -30,12 +30,6 @@ Or serve locally:
 python -m http.server 8000
 ```
 
-## Deploy to GitHub Pages
-
-1. Push this repo to GitHub on branch `main`.
-2. Go to **Settings → Pages → Build and deployment → Source** and pick **GitHub Actions**.
-3. The included `.github/workflows/pages.yml` deploys your live demo automatically.
-
 ## License
 
 MIT — see [LICENSE](LICENSE).
