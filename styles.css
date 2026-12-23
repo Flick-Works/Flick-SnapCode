@@ -551,33 +551,45 @@ input[type="range"] {
     flex-direction: column;
   }
 
-  /* Show live preview card FIRST on mobile */
+  /* Show live preview card FIRST on mobile with zero clipping */
   .canvas {
     order: -1;
-    padding: 20px 14px;
+    padding: 16px 12px;
     align-items: stretch;
+    flex-shrink: 0;
+    overflow: visible;
+    width: 100%;
   }
 
   .stage-bg {
     width: 100%;
+    max-width: 100%;
+    overflow: visible;
     border-radius: 14px;
   }
 
   .card-bg {
     min-width: 0;
     width: 100%;
-    padding: 18px !important;
+    padding: 14px !important;
     border-radius: 14px;
   }
 
+  .window-frame {
+    width: 100%;
+    overflow: hidden;
+  }
+
   .code-wrap {
-    padding: 14px 12px;
-    font-size: 13px;
+    padding: 12px 10px;
+    font-size: 12.5px;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .editor-stack {
-    min-width: 240px;
+    min-width: 0;
+    width: 100%;
   }
 
   .line-numbers {
