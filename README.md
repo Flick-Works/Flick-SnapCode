@@ -5,6 +5,9 @@ Turn code snippets into sleek, shareable social media cards—**100% client-side
 ![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 ![Offline Ready](https://img.shields.io/badge/privacy-100%25%20client--side-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)
+[![Live Demo](https://img.shields.io/badge/demo-live-black)](https://flick-works.github.io/Flick-SnapCode/)
+
+**[Try Live Demo →](https://flick-works.github.io/Flick-SnapCode/)**
 
 ## Features
 

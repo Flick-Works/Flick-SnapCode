@@ -381,6 +381,13 @@ input[type="range"] {
   padding: 36px 28px;
   overflow: auto;
   background: var(--bg);
+  transition: outline-color 0.15s ease, background 0.15s ease;
+}
+
+.canvas.drag-active {
+  background: #141418;
+  outline: 2px dashed rgba(255, 255, 255, 0.35);
+  outline-offset: -12px;
 }
 
 .stage-bg {

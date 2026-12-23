@@ -554,9 +554,11 @@ git push origin main`,
     return { lang: langSelect.value, ext: "txt" };
   };
 
-  ocrFile.addEventListener("change", async () => {
-    const file = ocrFile.files?.[0];
-    if (!file) return;
+  const runOcrFile = async (file) => {
+    if (!file || !file.type.startsWith("image/")) {
+      setStatus("Please drop a valid image file.", "err");
+      return;
+    }
     ocrBtn.disabled = true;
     ocrBtn.textContent = "Extracting...";
     setStatus("Loading local OCR engine...", "");
@@ -591,7 +593,33 @@ git push origin main`,
       ocrBtn.textContent = "Import Image";
       ocrFile.value = "";
     }
+  };
+
+  ocrFile.addEventListener("change", () => {
+    const file = ocrFile.files?.[0];
+    if (file) runOcrFile(file);
   });
+
+  // Drag & Drop image onto canvas for instant OCR
+  const canvasArea = document.querySelector(".canvas");
+  if (canvasArea) {
+    ["dragenter", "dragover"].forEach((evt) => {
+      canvasArea.addEventListener(evt, (e) => {
+        e.preventDefault();
+        canvasArea.classList.add("drag-active");
+      });
+    });
+    ["dragleave", "drop"].forEach((evt) => {
+      canvasArea.addEventListener(evt, (e) => {
+        e.preventDefault();
+        canvasArea.classList.remove("drag-active");
+      });
+    });
+    canvasArea.addEventListener("drop", (e) => {
+      const file = e.dataTransfer?.files?.[0];
+      if (file) runOcrFile(file);
+    });
+  }
 
   // Init with first sample
   const initial = SAMPLES[0];
