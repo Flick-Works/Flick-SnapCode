@@ -1,4 +1,4 @@
-# SnapCode Studio
+# Flick SnapCode
 
 Turn code snippets into sleek, shareable social media cards—**100% client-side** with zero dependencies and instant 2x Retina PNG export.
 

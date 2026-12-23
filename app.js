@@ -49,7 +49,7 @@ print(fibonacci(8))  # [0, 1, 1, 2, 3, 5, 8, 13]`,
       code: `#!/usr/bin/env bash
 # Zero-config GitHub Pages deploy
 git add .
-git commit -m "feat: launch SnapCode Studio"
+git commit -m "feat: launch Flick SnapCode"
 git push origin main`,
     },
   ];
