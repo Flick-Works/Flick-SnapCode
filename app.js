@@ -55,6 +55,7 @@ git push origin main`,
   ];
 
   let activeBg = "aurora";
+  let useCustomBg = false;
   let sampleIdx = 0;
 
   const codeInput = $("code-input");
@@ -153,6 +154,7 @@ git push origin main`,
   };
 
   const applyBg = (key) => {
+    useCustomBg = false;
     activeBg = key;
     const stops = GRADIENTS[key] || GRADIENTS.aurora;
     cardBg.style.background = `linear-gradient(135deg, ${stops.join(", ")})`;
@@ -160,6 +162,25 @@ git push origin main`,
       s.classList.toggle("active", s.dataset.bg === key)
     );
   };
+
+  const customC1 = $("custom-c1");
+  const customC2 = $("custom-c2");
+  const customAngle = $("custom-angle");
+  const customAngleVal = $("custom-angle-val");
+
+  const applyCustomBg = () => {
+    useCustomBg = true;
+    const angle = Number(customAngle.value);
+    customAngleVal.textContent = `${angle}°`;
+    cardBg.style.background = `linear-gradient(${angle}deg, ${customC1.value}, ${customC2.value})`;
+    document.querySelectorAll(".swatch").forEach((s) => s.classList.remove("active"));
+  };
+
+  if (customC1 && customC2 && customAngle) {
+    [customC1, customC2, customAngle].forEach((el) =>
+      el.addEventListener("input", applyCustomBg)
+    );
+  }
 
   // --- Events ---
   document.querySelectorAll(".swatch").forEach((btn) =>
@@ -342,9 +363,25 @@ git push origin main`,
     ctx.scale(scale, scale);
 
     // Gradient background
-    const stops = GRADIENTS[activeBg] || GRADIENTS.aurora;
-    const grad = ctx.createLinearGradient(0, 0, totalW, totalH);
-    stops.forEach((color, idx) => grad.addColorStop(idx / Math.max(stops.length - 1, 1), color));
+    let grad;
+    if (useCustomBg && customC1 && customC2 && customAngle) {
+      const rad = (Number(customAngle.value) * Math.PI) / 180;
+      const cx = totalW / 2;
+      const cy = totalH / 2;
+      const len = Math.max(totalW, totalH) * 0.6;
+      grad = ctx.createLinearGradient(
+        cx - Math.sin(rad) * len,
+        cy + Math.cos(rad) * len,
+        cx + Math.sin(rad) * len,
+        cy - Math.cos(rad) * len
+      );
+      grad.addColorStop(0, customC1.value);
+      grad.addColorStop(1, customC2.value);
+    } else {
+      const stops = GRADIENTS[activeBg] || GRADIENTS.aurora;
+      grad = ctx.createLinearGradient(0, 0, totalW, totalH);
+      stops.forEach((color, idx) => grad.addColorStop(idx / Math.max(stops.length - 1, 1), color));
+    }
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, totalW, totalH);
 
