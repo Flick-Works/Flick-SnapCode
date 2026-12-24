@@ -10,23 +10,22 @@
 <body>
   <header class="topbar">
     <div class="topbar-left">
-      <button class="brand-btn" id="brand-home-btn" type="button" aria-label="Go to Flick SnapCode Home">
+      <button class="brand-btn" id="brand-home-btn" type="button" aria-label="Go to Home">
         <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-name">Flick SnapCode</span>
-        <span class="brand-ver">2.0</span>
       </button>
     </div>
 
     <nav class="main-nav" aria-label="Studio views">
-      <button class="nav-tab" data-view="home" type="button">Home</button>
       <button class="nav-tab active" data-view="screenshot" type="button">Screenshot</button>
       <button class="nav-tab" data-view="animation" type="button">Animation</button>
       <button class="nav-tab" data-view="templates" type="button">Templates</button>
+      <button class="nav-tab" data-view="home" type="button">Home</button>
     </nav>
 
     <div class="topbar-right">
-      <button id="help-btn" class="btn btn-quiet" type="button" aria-label="Help and About">Help</button>
-      <button id="ui-theme-btn" class="btn btn-quiet" type="button" aria-label="Toggle UI theme" title="Toggle light/dark UI">Light UI</button>
+      <button id="help-btn" class="btn btn-quiet" type="button">Help</button>
+      <button id="ui-theme-btn" class="btn btn-quiet" type="button" title="Toggle light/dark UI">Light</button>
       <button id="top-export-btn" class="btn btn-primary" type="button">Export PNG</button>
     </div>
   </header>
@@ -41,35 +40,35 @@
   <section id="view-home" class="home-view" hidden>
     <div class="home-inner">
       <div class="home-hero">
-        <span class="eyebrow">100% Client-Side • Zero Login • Privacy-First</span>
+        <span class="eyebrow">100% Client-Side • Zero Login</span>
         <h1>Turn Code Into<br />Visual Stories.</h1>
-        <p class="hero-sub">Design sharp code screenshots, animate line-by-line typing videos, and export PNG, WebM, MP4, or GIF right in your browser. Your code never leaves your device.</p>
+        <p class="hero-sub">Create crisp code screenshots, typing animations, videos, and GIFs right in your browser. Nothing leaves your device.</p>
         <div class="hero-actions">
-          <button class="btn btn-primary btn-lg" data-goto="screenshot" type="button">Open Screenshot Studio</button>
-          <button class="btn btn-secondary btn-lg" data-goto="animation" type="button">Open Animation Studio</button>
-          <button class="btn btn-quiet btn-lg" data-goto="templates" type="button">Browse Templates</button>
+          <button class="btn btn-primary btn-lg" data-goto="screenshot" type="button">Screenshot Studio</button>
+          <button class="btn btn-secondary btn-lg" data-goto="animation" type="button">Animation Studio</button>
+          <button class="btn btn-quiet btn-lg" data-goto="templates" type="button">Templates</button>
         </div>
       </div>
 
       <div class="home-grid">
         <article class="feature-card">
           <h3>Screenshot Studio</h3>
-          <p>10 developer themes, 25 languages, 5 window frames, custom backgrounds, watermarks, and crisp 1×–3× PNG exports.</p>
-          <button class="link-btn" data-goto="screenshot" type="button">Launch →</button>
+          <p>10 themes, 25 languages, 5 window frames, custom backgrounds, and sharp 1×–3× PNG export.</p>
+          <button class="link-btn" data-goto="screenshot" type="button">Open →</button>
         </article>
         <article class="feature-card">
           <h3>Animation Studio</h3>
-          <p>7 deterministic animation modes with blinking cursors, timeline scrubbing, camera zoom, and WebM / MP4 / GIF export.</p>
-          <button class="link-btn" data-goto="animation" type="button">Launch →</button>
+          <p>Typing effects, blinking cursors, timeline scrubbing, and native WebM / MP4 / GIF export.</p>
+          <button class="link-btn" data-goto="animation" type="button">Open →</button>
         </article>
         <article class="feature-card">
-          <h3>Social Presets</h3>
-          <p>Ready-made dimensions for Instagram Reels, YouTube Shorts, LinkedIn, square posts, and 1080p tutorials with safe margins.</p>
+          <h3>Template Library</h3>
+          <p>12 ready-made designs for LinkedIn, Reels, Shorts, blogs, and docs — keeps your code intact.</p>
           <button class="link-btn" data-goto="templates" type="button">Explore →</button>
         </article>
         <article class="feature-card">
           <h3>Image to Code OCR</h3>
-          <p>Drag and drop any code screenshot to extract, strip old line numbers, detect language, and style it locally.</p>
+          <p>Drop any screenshot onto the canvas to extract, clean, and restyle code locally.</p>
           <button class="link-btn" id="home-ocr-btn" type="button">Import Image →</button>
         </article>
       </div>
@@ -77,9 +76,9 @@
       <div class="home-privacy">
         <span>Made by <strong>Flick</strong></span>
         <span class="sep">•</span>
-        <span>Zero tracking, no accounts, no external uploads</span>
+        <span>Zero tracking, no accounts, no uploads</span>
         <span class="sep">•</span>
-        <a href="https://github.com/Flick-Works/Flick-SnapCode" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+        <a href="https://github.com/Flick-Works/Flick-SnapCode" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
     </div>
   </section>
@@ -89,8 +88,8 @@
     <div class="templates-inner">
       <div class="templates-head">
         <div>
-          <h2>Template Library</h2>
-          <p>Apply a curated look instantly without losing your current code.</p>
+          <h2>Templates</h2>
+          <p>Click any look to apply it without losing your code.</p>
         </div>
         <div id="template-filters" class="pill-row" role="tablist" aria-label="Template categories"></div>
       </div>
@@ -98,48 +97,201 @@
     </div>
   </section>
 
-  <!-- MAIN STUDIO WORKSPACE (Screenshot & Animation) -->
+  <!-- SIMPLE 2-COLUMN STUDIO WORKSPACE -->
   <div id="view-studio" class="studio-layout">
-    <!-- Mobile drawer toggles -->
+    <!-- Mobile toggle bar -->
     <div class="mobile-bar">
-      <button id="mobile-left-toggle" class="btn btn-secondary btn-sm" type="button">Style &amp; Code</button>
-      <button id="mobile-right-toggle" class="btn btn-secondary btn-sm" type="button">Export &amp; Motion</button>
+      <button id="mobile-settings-toggle" class="btn btn-secondary" type="button">Customize Settings</button>
     </div>
 
-    <!-- LEFT SIDEBAR: Editor, Theme, Typography, Background -->
-    <aside id="left-sidebar" class="sidebar sidebar-left" aria-label="Editor and styling controls">
-      <details class="panel-group" open>
-        <summary>Code &amp; Theme</summary>
-        <div class="panel-body">
+    <!-- SINGLE CLEAN LEFT SIDEBAR (context-aware!) -->
+    <aside id="left-sidebar" class="sidebar" aria-label="Studio controls">
+
+      <!-- ANIMATION-ONLY PRIMARY CONTROLS -->
+      <div id="anim-only-top">
+        <div class="section">
+          <div class="section-title">Animation</div>
           <div class="field">
-            <label class="label" for="lang-trigger">Language</label>
-            <div class="custom-select" id="lang-dropdown">
-              <button id="lang-trigger" class="select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
-                <span id="lang-trigger-label">JavaScript</span>
-                <span class="chev" aria-hidden="true">▾</span>
-              </button>
-              <div class="select-menu" id="lang-menu" role="listbox" hidden>
-                <input id="lang-search" class="select-search" type="text" placeholder="Search language..." autocomplete="off" spellcheck="false" />
-                <div class="select-list" id="lang-list"></div>
-              </div>
-              <select id="lang-select" hidden aria-label="Programming language"></select>
+            <label class="label" for="anim-mode-select">Effect</label>
+            <select id="anim-mode-select" aria-label="Animation mode"></select>
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label class="label" for="anim-speed-select">Speed</label>
+              <select id="anim-speed-select" aria-label="Animation speed"></select>
+            </div>
+            <div class="field">
+              <label class="label" for="cursor-style-select">Cursor</label>
+              <select id="cursor-style-select" aria-label="Cursor style">
+                <option value="bar">Bar</option>
+                <option value="block">Block</option>
+                <option value="underscore">Underline</option>
+              </select>
             </div>
           </div>
+        </div>
 
+        <div class="section">
+          <div class="section-title">Video / GIF Export</div>
           <div class="field">
-            <label class="label" for="theme-select">Code Theme</label>
+            <label class="label" for="video-preset-select">Size Preset</label>
+            <select id="video-preset-select" aria-label="Video dimension preset"></select>
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label class="label" for="video-format-select">Format</label>
+              <select id="video-format-select">
+                <option value="webm">WebM</option>
+                <option value="mp4">MP4 (if supported)</option>
+                <option value="gif">GIF</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="video-fps-select">FPS</label>
+              <select id="video-fps-select">
+                <option value="24">24</option>
+                <option value="30" selected>30</option>
+                <option value="60">60</option>
+              </select>
+            </div>
+          </div>
+          <p id="codec-hint" class="tiny-note"></p>
+          <div class="check-grid" id="gif-opts" hidden>
+            <label class="check-row"><input id="gif-loop" type="checkbox" checked /><span>Loop GIF</span></label>
+            <label class="check-row"><input id="gif-transparent" type="checkbox" /><span>Transparent</span></label>
+          </div>
+          <button id="export-video-btn" class="btn btn-primary full" type="button">Export Animation</button>
+        </div>
+      </div>
+
+      <!-- CORE CONTROLS (Always clean & visible) -->
+      <div class="section">
+        <div class="section-title">Style</div>
+        <div class="field">
+          <label class="label" for="lang-trigger">Language</label>
+          <div class="custom-select" id="lang-dropdown">
+            <button id="lang-trigger" class="select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span id="lang-trigger-label">JavaScript</span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </button>
+            <div class="select-menu" id="lang-menu" role="listbox" hidden>
+              <input id="lang-search" class="select-search" type="text" placeholder="Search language..." autocomplete="off" spellcheck="false" />
+              <div class="select-list" id="lang-list"></div>
+            </div>
+            <select id="lang-select" hidden aria-label="Programming language"></select>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label class="label" for="theme-select">Theme</label>
             <select id="theme-select" aria-label="Code theme"></select>
           </div>
-
           <div class="field">
-            <label class="label" for="font-select">Font Family</label>
+            <label class="label" for="window-style-select">Frame</label>
+            <select id="window-style-select" aria-label="Window style"></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="filename-input">Title</label>
+          <input id="filename-input" class="input-mono" type="text" value="greeting.js" spellcheck="false" placeholder="filename" />
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Background</div>
+        <div class="segmented" id="bg-mode-tabs" role="tablist" aria-label="Background mode">
+          <button class="seg active" data-bg-mode="preset" type="button">Preset</button>
+          <button class="seg" data-bg-mode="solid" type="button">Solid</button>
+          <button class="seg" data-bg-mode="linear" type="button">Grad</button>
+          <button class="seg" data-bg-mode="image" type="button">Image</button>
+          <button class="seg" data-bg-mode="transparent" type="button">Clear</button>
+        </div>
+
+        <div id="bg-panel-preset" class="bg-subpanel">
+          <div id="bg-swatches" class="swatches"></div>
+        </div>
+
+        <div id="bg-panel-solid" class="bg-subpanel" hidden>
+          <div class="row-gap">
+            <input id="bg-solid-color" type="color" value="#14161b" aria-label="Solid background color" />
+            <span class="val" id="bg-solid-val">#14161b</span>
+          </div>
+        </div>
+
+        <div id="bg-panel-linear" class="bg-subpanel" hidden>
+          <div class="row-gap">
+            <input id="custom-c1" type="color" value="#6366f1" aria-label="Start color" />
+            <input id="custom-c2" type="color" value="#ec4899" aria-label="End color" />
+            <label class="check-row small"><input id="bg-radial-toggle" type="checkbox" /><span>Radial</span></label>
+          </div>
+          <div class="field">
+            <label class="label" for="custom-angle">Angle <span id="custom-angle-val" class="val">135°</span></label>
+            <input id="custom-angle" type="range" min="0" max="360" value="135" />
+          </div>
+        </div>
+
+        <div id="bg-panel-image" class="bg-subpanel" hidden>
+          <div class="row-gap">
+            <button id="bg-image-btn" class="btn btn-secondary btn-sm grow" type="button">Choose Image</button>
+            <button id="bg-image-clear-btn" class="btn btn-quiet btn-sm" type="button">Remove</button>
+          </div>
+          <div class="two-col">
+            <select id="bg-image-fit" aria-label="Image fit">
+              <option value="cover">Cover</option>
+              <option value="contain">Contain</option>
+            </select>
+            <select id="bg-image-pos" aria-label="Image position">
+              <option value="center">Center</option>
+              <option value="top">Top</option>
+              <option value="bottom">Bottom</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="bg-blur-range">Blur <span id="bg-blur-val" class="val">0px</span></label>
+            <input id="bg-blur-range" type="range" min="0" max="30" value="0" />
+          </div>
+        </div>
+
+        <div class="check-grid">
+          <label class="check-row"><input id="toggle-lines" type="checkbox" checked /><span>Line numbers</span></label>
+          <label class="check-row"><input id="toggle-header" type="checkbox" checked /><span>Window bar</span></label>
+        </div>
+      </div>
+
+      <!-- SCREENSHOT-ONLY EXPORT QUICK OPTIONS -->
+      <div id="screenshot-only-export" class="section">
+        <div class="section-title">Output Size</div>
+        <div class="field">
+          <select id="aspect-select" aria-label="Aspect ratio preset"></select>
+        </div>
+        <div id="custom-dims-row" class="two-col" hidden>
+          <input id="custom-w" class="input-sm" type="number" min="200" max="4096" value="1280" placeholder="W" aria-label="Width" />
+          <input id="custom-h" class="input-sm" type="number" min="200" max="4096" value="720" placeholder="H" aria-label="Height" />
+        </div>
+        <div class="row-gap">
+          <div class="segmented grow" id="scale-tabs">
+            <button class="seg" data-scale="1" type="button">1×</button>
+            <button class="seg active" data-scale="2" type="button">2×</button>
+            <button class="seg" data-scale="3" type="button">3×</button>
+          </div>
+          <button id="copy-png-btn" class="btn btn-secondary btn-sm" type="button">Copy PNG</button>
+        </div>
+      </div>
+
+      <!-- COLLAPSED ADVANCED OPTIONS (Everything stays 1 click away, zero clutter!) -->
+      <details class="more-group">
+        <summary>Typography &amp; Frame</summary>
+        <div class="panel-body">
+          <div class="field">
+            <label class="label" for="font-select">Font</label>
             <select id="font-select" aria-label="Programming font"></select>
             <label class="check-row small">
               <input id="google-fonts-toggle" type="checkbox" />
-              <span>Load web fonts (uses Google Fonts)</span>
+              <span>Load Google Fonts</span>
             </label>
           </div>
-
           <div class="two-col">
             <div class="field">
               <label class="label" for="fontsize-range">Size <span id="fontsize-val" class="val">15px</span></label>
@@ -149,39 +301,6 @@
               <label class="label" for="lineheight-range">Line <span id="lineheight-val" class="val">1.65</span></label>
               <input id="lineheight-range" type="range" min="1.2" max="2.2" step="0.05" value="1.65" />
             </div>
-          </div>
-
-          <details class="sub-details">
-            <summary>Customize Theme Colors</summary>
-            <div class="color-grid">
-              <label>Bg <input id="tc-editorBg" type="color" /></label>
-              <label>Text <input id="tc-fg" type="color" /></label>
-              <label>Key <input id="tc-kw" type="color" /></label>
-              <label>Str <input id="tc-str" type="color" /></label>
-              <label>Fn <input id="tc-fn" type="color" /></label>
-              <label>Com <input id="tc-com" type="color" /></label>
-              <label>Cur <input id="tc-cursor" type="color" /></label>
-              <label>Line <input id="tc-activeLine" type="color" /></label>
-            </div>
-            <div class="row-gap">
-              <input id="custom-theme-name" class="input-sm" type="text" placeholder="Theme name..." maxlength="36" />
-              <button id="save-theme-btn" class="btn btn-secondary btn-sm" type="button">Save</button>
-              <button id="reset-theme-btn" class="btn btn-quiet btn-sm" type="button">Reset</button>
-            </div>
-          </details>
-        </div>
-      </details>
-
-      <details class="panel-group" open>
-        <summary>Window &amp; Frame</summary>
-        <div class="panel-body">
-          <div class="field">
-            <label class="label" for="window-style-select">Window Style</label>
-            <select id="window-style-select" aria-label="Window style"></select>
-          </div>
-          <div class="field">
-            <label class="label" for="filename-input">Window Title</label>
-            <input id="filename-input" class="input-mono" type="text" value="greeting.js" spellcheck="false" />
           </div>
           <div class="field">
             <label class="label" for="padding-range">Padding <span id="padding-val" class="val">48px</span></label>
@@ -197,78 +316,143 @@
               <input id="shadow-range" type="range" min="0" max="64" value="36" />
             </div>
           </div>
+          <div class="field">
+            <label class="label" for="bg-pattern-select">Background Pattern</label>
+            <select id="bg-pattern-select">
+              <option value="none">None</option>
+              <option value="dots">Dots</option>
+              <option value="grid">Grid</option>
+              <option value="shapes">Glow &amp; Ring</option>
+            </select>
+          </div>
+          <label class="check-row"><input id="toggle-active-line" type="checkbox" checked /><span>Highlight active line</span></label>
+        </div>
+      </details>
+
+      <details class="more-group" id="more-anim-group">
+        <summary>Advanced Motion &amp; Titles</summary>
+        <div class="panel-body">
+          <div class="two-col">
+            <div class="field">
+              <label class="label" for="anim-cps">Chars/s <span id="anim-cps-val" class="val">46</span></label>
+              <input id="anim-cps" type="range" min="6" max="180" value="46" />
+            </div>
+            <div class="field">
+              <label class="label" for="anim-linedelay">Line ms <span id="anim-linedelay-val" class="val">180</span></label>
+              <input id="anim-linedelay" type="range" min="0" max="800" step="10" value="180" />
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label class="label" for="anim-init-delay">Start ms</label>
+              <input id="anim-init-delay" class="input-sm" type="number" min="0" max="5000" step="100" value="400" />
+            </div>
+            <div class="field">
+              <label class="label" for="anim-end-hold">Hold ms</label>
+              <input id="anim-end-hold" class="input-sm" type="number" min="200" max="10000" step="100" value="1800" />
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label class="label" for="video-w">Video W</label>
+              <input id="video-w" class="input-sm" type="number" min="320" max="1920" value="1920" />
+            </div>
+            <div class="field">
+              <label class="label" for="video-h">Video H</label>
+              <input id="video-h" class="input-sm" type="number" min="240" max="1920" value="1080" />
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="anim-start-line">Start from line</label>
+            <input id="anim-start-line" class="input-sm" type="number" min="1" value="1" />
+          </div>
+          <div class="field">
+            <label class="label" for="video-title">Title Overlay</label>
+            <input id="video-title" class="input-sm" type="text" placeholder="e.g. Clean JS Trick" />
+          </div>
+          <div class="field">
+            <label class="label" for="video-subtitle">Subtitle</label>
+            <input id="video-subtitle" class="input-sm" type="text" placeholder="e.g. 10-second tip" />
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label class="label" for="video-intro-ms">Intro ms</label>
+              <input id="video-intro-ms" class="input-sm" type="number" min="0" max="4000" step="200" value="0" />
+            </div>
+            <div class="field">
+              <label class="label" for="video-outro-ms">Outro ms</label>
+              <input id="video-outro-ms" class="input-sm" type="number" min="0" max="4000" step="200" value="0" />
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="video-margin">Safe Margin <span id="video-margin-val" class="val">64px</span></label>
+            <input id="video-margin" type="range" min="16" max="160" value="64" />
+          </div>
           <div class="check-grid">
-            <label class="check-row"><input id="toggle-lines" type="checkbox" checked /><span>Line numbers</span></label>
-            <label class="check-row"><input id="toggle-header" type="checkbox" checked /><span>Window frame</span></label>
-            <label class="check-row"><input id="toggle-active-line" type="checkbox" checked /><span>Active line</span></label>
+            <label class="check-row"><input id="cursor-visible" type="checkbox" checked /><span>Show cursor</span></label>
+            <label class="check-row"><input id="cursor-blink" type="checkbox" checked /><span>Blink cursor</span></label>
+            <label class="check-row"><input id="anim-fade" type="checkbox" checked /><span>Fade in</span></label>
+            <label class="check-row"><input id="anim-zoom" type="checkbox" /><span>Subtle zoom</span></label>
+            <label class="check-row"><input id="anim-camera" type="checkbox" /><span>Camera drift</span></label>
+            <label class="check-row"><input id="anim-active-line" type="checkbox" checked /><span>Active line</span></label>
+            <label class="check-row"><input id="anim-autoscroll" type="checkbox" checked /><span>Auto-scroll</span></label>
+            <label class="check-row"><input id="anim-prompt" type="checkbox" /><span>$ Prompt</span></label>
+            <label class="check-row"><input id="anim-glow" type="checkbox" /><span>End glow</span></label>
           </div>
         </div>
       </details>
 
-      <details class="panel-group" open>
-        <summary>Background Studio</summary>
+      <details class="more-group">
+        <summary>Custom Colors &amp; Watermark</summary>
         <div class="panel-body">
-          <div class="segmented" id="bg-mode-tabs" role="tablist" aria-label="Background mode">
-            <button class="seg active" data-bg-mode="preset" type="button">Preset</button>
-            <button class="seg" data-bg-mode="solid" type="button">Solid</button>
-            <button class="seg" data-bg-mode="linear" type="button">Grad</button>
-            <button class="seg" data-bg-mode="image" type="button">Image</button>
-            <button class="seg" data-bg-mode="transparent" type="button">Clear</button>
+          <div class="color-grid">
+            <label>Bg <input id="tc-editorBg" type="color" /></label>
+            <label>Text <input id="tc-fg" type="color" /></label>
+            <label>Key <input id="tc-kw" type="color" /></label>
+            <label>Str <input id="tc-str" type="color" /></label>
+            <label>Fn <input id="tc-fn" type="color" /></label>
+            <label>Com <input id="tc-com" type="color" /></label>
+            <label>Cur <input id="tc-cursor" type="color" /></label>
+            <label>Line <input id="tc-activeLine" type="color" /></label>
           </div>
-
-          <div id="bg-panel-preset" class="bg-subpanel">
-            <div id="bg-swatches" class="swatches"></div>
+          <div class="row-gap">
+            <input id="custom-theme-name" class="input-sm" type="text" placeholder="Save theme as..." maxlength="36" />
+            <button id="save-theme-btn" class="btn btn-secondary btn-sm" type="button">Save</button>
+            <button id="reset-theme-btn" class="btn btn-quiet btn-sm" type="button">Reset</button>
           </div>
-
-          <div id="bg-panel-solid" class="bg-subpanel" hidden>
-            <div class="row-gap">
-              <input id="bg-solid-color" type="color" value="#14161b" aria-label="Solid background color" />
-              <span class="val" id="bg-solid-val">#14161b</span>
-            </div>
-          </div>
-
-          <div id="bg-panel-linear" class="bg-subpanel" hidden>
-            <div class="row-gap">
-              <input id="custom-c1" type="color" value="#6366f1" aria-label="Start color" />
-              <input id="custom-c2" type="color" value="#ec4899" aria-label="End color" />
-              <label class="check-row small"><input id="bg-radial-toggle" type="checkbox" /><span>Radial</span></label>
-            </div>
-            <div class="field">
-              <label class="label" for="custom-angle">Angle <span id="custom-angle-val" class="val">135°</span></label>
-              <input id="custom-angle" type="range" min="0" max="360" value="135" />
-            </div>
-          </div>
-
-          <div id="bg-panel-image" class="bg-subpanel" hidden>
-            <div class="row-gap">
-              <button id="bg-image-btn" class="btn btn-secondary btn-sm" type="button">Choose Image</button>
-              <button id="bg-image-clear-btn" class="btn btn-quiet btn-sm" type="button">Remove</button>
-            </div>
-            <div class="two-col">
-              <select id="bg-image-fit" aria-label="Image fit">
-                <option value="cover">Cover</option>
-                <option value="contain">Contain</option>
-              </select>
-              <select id="bg-image-pos" aria-label="Image position">
-                <option value="center">Center</option>
-                <option value="top">Top</option>
-                <option value="bottom">Bottom</option>
-              </select>
-            </div>
-            <div class="field">
-              <label class="label" for="bg-blur-range">Blur <span id="bg-blur-val" class="val">0px</span></label>
-              <input id="bg-blur-range" type="range" min="0" max="30" value="0" />
-            </div>
-          </div>
-
-          <div class="field">
-            <label class="label" for="bg-pattern-select">Pattern Overlay</label>
-            <select id="bg-pattern-select" aria-label="Background pattern">
-              <option value="none">None</option>
-              <option value="dots">Dots</option>
-              <option value="grid">Grid</option>
-              <option value="shapes">Subtle Glow &amp; Ring</option>
+          <hr class="soft-hr" />
+          <label class="check-row"><input id="watermark-enabled" type="checkbox" /><span>Show watermark</span></label>
+          <input id="watermark-text" class="input-sm" type="text" value="Made with Flick SnapCode" placeholder="Watermark text" />
+          <div class="two-col">
+            <select id="watermark-pos" aria-label="Watermark position">
+              <option value="bottom-right">Bottom Right</option>
+              <option value="bottom-left">Bottom Left</option>
+              <option value="top-right">Top Right</option>
             </select>
+            <input id="watermark-opacity" type="range" min="0.15" max="1" step="0.05" value="0.65" aria-label="Watermark opacity" />
+          </div>
+          <div class="row-gap">
+            <button id="logo-upload-btn" class="btn btn-secondary btn-sm grow" type="button">Upload Logo</button>
+            <button id="logo-clear-btn" class="btn btn-quiet btn-sm" type="button">Remove</button>
+          </div>
+        </div>
+      </details>
+
+      <details class="more-group">
+        <summary>Presets &amp; Privacy</summary>
+        <div class="panel-body">
+          <div class="row-gap">
+            <input id="preset-name-input" class="input-sm" type="text" placeholder="Preset name..." maxlength="40" />
+            <button id="save-preset-btn" class="btn btn-secondary btn-sm" type="button">Save</button>
+          </div>
+          <div id="saved-presets-list" class="preset-list"></div>
+          <label class="check-row small">
+            <input id="save-draft-toggle" type="checkbox" />
+            <span>Save code draft locally (off by default)</span>
+          </label>
+          <div class="row-gap">
+            <button id="reset-settings-btn" class="btn btn-quiet btn-sm" type="button">Reset</button>
+            <button id="clear-data-btn" class="btn btn-danger btn-sm grow" type="button">Delete Local Data</button>
           </div>
         </div>
       </details>
@@ -279,35 +463,40 @@
       </div>
     </aside>
 
-    <!-- CENTER STAGE: Live Canvas / Interactive Code Editor -->
+    <!-- BIG CLEAN CENTER CANVAS -->
     <main class="canvas-stage" id="canvas-stage">
-      <!-- Compact Editor Toolbar -->
+      <!-- Ultra-minimal Stage Toolbar (4 essential actions + More menu) -->
       <div class="stage-toolbar">
         <div class="toolbar-group">
-          <button id="ocr-btn" class="btn btn-quiet btn-sm" type="button" title="Extract code from screenshot locally">Import Image</button>
-          <button id="import-text-btn" class="btn btn-quiet btn-sm" type="button" title="Open local code file">Open File</button>
+          <button id="ocr-btn" class="btn btn-quiet btn-sm" type="button">Import Image</button>
           <button id="sample-btn" class="btn btn-quiet btn-sm" type="button">Sample</button>
-          <button id="find-toggle-btn" class="btn btn-quiet btn-sm" type="button" title="Find and replace (Ctrl+F)">Find</button>
-          <button id="undo-btn" class="btn btn-quiet btn-sm" type="button" title="Undo (Ctrl+Z)">Undo</button>
-          <button id="redo-btn" class="btn btn-quiet btn-sm" type="button" title="Redo (Ctrl+Y)">Redo</button>
+          <button id="copy-code-btn" class="btn btn-quiet btn-sm" type="button">Copy Code</button>
         </div>
         <div class="toolbar-group">
           <span id="status" class="status" aria-live="polite">100% local</span>
-          <button id="preview-toggle-btn" class="btn btn-secondary btn-sm" type="button" title="Switch between live editor and exact export canvas">Canvas Preview</button>
-          <button id="copy-code-btn" class="btn btn-quiet btn-sm" type="button">Copy</button>
-          <button id="paste-code-btn" class="btn btn-quiet btn-sm" type="button">Paste</button>
-          <button id="clear-code-btn" class="btn btn-quiet btn-sm" type="button">Clear</button>
+          <button id="preview-toggle-btn" class="btn btn-quiet btn-sm" type="button">Preview Export</button>
+          <div class="more-menu-wrap" id="more-menu-wrap">
+            <button id="more-tools-btn" class="btn btn-quiet btn-sm" type="button" aria-haspopup="menu" aria-expanded="false">More ▾</button>
+            <div id="more-tools-menu" class="popover-menu" hidden role="menu">
+              <button id="import-text-btn" class="pop-item" type="button">Open Local File</button>
+              <button id="find-toggle-btn" class="pop-item" type="button">Find &amp; Replace</button>
+              <button id="undo-btn" class="pop-item" type="button">Undo</button>
+              <button id="redo-btn" class="pop-item" type="button">Redo</button>
+              <button id="paste-code-btn" class="pop-item" type="button">Paste Code</button>
+              <button id="clear-code-btn" class="pop-item danger" type="button">Clear Editor</button>
+            </div>
+          </div>
         </div>
       </div>
 
       <!-- Find & Replace Bar -->
       <div id="find-bar" class="find-bar" hidden>
         <input id="find-input" class="input-sm" type="text" placeholder="Find..." aria-label="Find text" />
-        <input id="replace-input" class="input-sm" type="text" placeholder="Replace with..." aria-label="Replace text" />
+        <input id="replace-input" class="input-sm" type="text" placeholder="Replace..." aria-label="Replace text" />
         <button id="replace-one-btn" class="btn btn-secondary btn-sm" type="button">Replace</button>
         <button id="replace-all-btn" class="btn btn-secondary btn-sm" type="button">All</button>
         <span id="find-count" class="val"></span>
-        <button id="find-close-btn" class="btn btn-quiet btn-sm" type="button" aria-label="Close find bar">✕</button>
+        <button id="find-close-btn" class="btn btn-quiet btn-sm" type="button" aria-label="Close">✕</button>
       </div>
 
       <!-- Center Viewport -->
@@ -334,14 +523,14 @@
           </div>
         </div>
 
-        <!-- Unified High-DPI Canvas Preview (Exact Export & Animation View) -->
+        <!-- Unified High-DPI Canvas Preview -->
         <div id="canvas-preview-wrap" class="canvas-preview-wrap" hidden>
           <canvas id="preview-canvas"></canvas>
           <div id="canvas-dims-badge" class="dims-badge"></div>
         </div>
       </div>
 
-      <!-- Animation Playback Bar (visible in Animation Studio) -->
+      <!-- Animation Playback Bar -->
       <div id="anim-transport" class="transport-bar" hidden>
         <div class="transport-btns">
           <button id="anim-play-btn" class="btn btn-primary btn-sm" type="button">Play</button>
@@ -349,225 +538,14 @@
           <button id="anim-stop-btn" class="btn btn-quiet btn-sm" type="button">Stop</button>
         </div>
         <span id="anim-time-cur" class="val">0:00.0</span>
-        <input id="anim-scrubber" type="range" min="0" max="1000" value="0" aria-label="Animation timeline scrubber" />
+        <input id="anim-scrubber" type="range" min="0" max="1000" value="0" aria-label="Timeline" />
         <span id="anim-time-total" class="val">0:00.0</span>
         <label class="check-row small">
           <input id="anim-loop-quick" type="checkbox" checked />
           <span>Loop</span>
         </label>
       </div>
-
-      <p class="stage-hint">Drop any code screenshot anywhere on the canvas for local OCR. Code never leaves your browser.</p>
     </main>
-
-    <!-- RIGHT SIDEBAR: Export, Animation Settings, Watermark, Presets -->
-    <aside id="right-sidebar" class="sidebar sidebar-right" aria-label="Properties and export settings">
-      <!-- Screenshot Export Controls -->
-      <details id="panel-screenshot-export" class="panel-group" open>
-        <summary>Screenshot Export</summary>
-        <div class="panel-body">
-          <div class="field">
-            <label class="label" for="aspect-select">Aspect Ratio</label>
-            <select id="aspect-select" aria-label="Aspect ratio preset"></select>
-          </div>
-          <div id="custom-dims-row" class="two-col" hidden>
-            <div class="field">
-              <label class="label" for="custom-w">Width</label>
-              <input id="custom-w" class="input-sm" type="number" min="200" max="4096" value="1280" />
-            </div>
-            <div class="field">
-              <label class="label" for="custom-h">Height</label>
-              <input id="custom-h" class="input-sm" type="number" min="200" max="4096" value="720" />
-            </div>
-          </div>
-          <div class="field">
-            <label class="label">Resolution Scale</label>
-            <div class="segmented" id="scale-tabs">
-              <button class="seg" data-scale="1" type="button">1×</button>
-              <button class="seg active" data-scale="2" type="button">2×</button>
-              <button class="seg" data-scale="3" type="button">3×</button>
-            </div>
-          </div>
-          <div class="row-gap">
-            <button id="export-png-btn" class="btn btn-primary grow" type="button">Download PNG</button>
-            <button id="copy-png-btn" class="btn btn-secondary" type="button">Copy</button>
-          </div>
-        </div>
-      </details>
-
-      <!-- Animation Settings -->
-      <details id="panel-anim-settings" class="panel-group" open>
-        <summary>Animation Controls</summary>
-        <div class="panel-body">
-          <div class="field">
-            <label class="label" for="anim-mode-select">Mode</label>
-            <select id="anim-mode-select" aria-label="Animation mode"></select>
-          </div>
-          <div class="field">
-            <label class="label" for="anim-speed-select">Speed Preset</label>
-            <select id="anim-speed-select" aria-label="Animation speed preset"></select>
-          </div>
-          <div class="two-col">
-            <div class="field">
-              <label class="label" for="anim-cps">Chars/s <span id="anim-cps-val" class="val">46</span></label>
-              <input id="anim-cps" type="range" min="6" max="180" value="46" />
-            </div>
-            <div class="field">
-              <label class="label" for="anim-linedelay">Line ms <span id="anim-linedelay-val" class="val">180</span></label>
-              <input id="anim-linedelay" type="range" min="0" max="800" step="10" value="180" />
-            </div>
-          </div>
-          <div class="two-col">
-            <div class="field">
-              <label class="label" for="anim-init-delay">Start ms</label>
-              <input id="anim-init-delay" class="input-sm" type="number" min="0" max="5000" step="100" value="400" />
-            </div>
-            <div class="field">
-              <label class="label" for="anim-end-hold">Hold ms</label>
-              <input id="anim-end-hold" class="input-sm" type="number" min="200" max="10000" step="100" value="1800" />
-            </div>
-          </div>
-          <div class="field">
-            <label class="label" for="anim-start-line">Start from line</label>
-            <input id="anim-start-line" class="input-sm" type="number" min="1" value="1" />
-          </div>
-          <div class="two-col">
-            <div class="field">
-              <label class="label" for="cursor-style-select">Cursor</label>
-              <select id="cursor-style-select">
-                <option value="bar">Vertical Bar</option>
-                <option value="block">Block</option>
-                <option value="underscore">Underscore</option>
-              </select>
-            </div>
-            <div class="field checks-tight">
-              <label class="check-row"><input id="cursor-visible" type="checkbox" checked /><span>Show</span></label>
-              <label class="check-row"><input id="cursor-blink" type="checkbox" checked /><span>Blink</span></label>
-            </div>
-          </div>
-          <div class="check-grid">
-            <label class="check-row"><input id="anim-fade" type="checkbox" checked /><span>Fade in</span></label>
-            <label class="check-row"><input id="anim-zoom" type="checkbox" /><span>Subtle zoom</span></label>
-            <label class="check-row"><input id="anim-camera" type="checkbox" /><span>Camera drift</span></label>
-            <label class="check-row"><input id="anim-active-line" type="checkbox" checked /><span>Active line</span></label>
-            <label class="check-row"><input id="anim-autoscroll" type="checkbox" checked /><span>Auto-scroll</span></label>
-            <label class="check-row"><input id="anim-prompt" type="checkbox" /><span>$ Prompt</span></label>
-            <label class="check-row"><input id="anim-glow" type="checkbox" /><span>End glow</span></label>
-          </div>
-        </div>
-      </details>
-
-      <!-- Video & GIF Export -->
-      <details id="panel-video-export" class="panel-group" open>
-        <summary>Video &amp; GIF Export</summary>
-        <div class="panel-body">
-          <div class="field">
-            <label class="label" for="video-preset-select">Social Preset</label>
-            <select id="video-preset-select" aria-label="Video dimension preset"></select>
-          </div>
-          <div class="two-col">
-            <div class="field">
-              <label class="label" for="video-w">Width</label>
-              <input id="video-w" class="input-sm" type="number" min="320" max="1920" value="1920" />
-            </div>
-            <div class="field">
-              <label class="label" for="video-h">Height</label>
-              <input id="video-h" class="input-sm" type="number" min="240" max="1920" value="1080" />
-            </div>
-          </div>
-          <div class="two-col">
-            <div class="field">
-              <label class="label" for="video-format-select">Format</label>
-              <select id="video-format-select">
-                <option value="webm">WebM (Native)</option>
-                <option value="mp4">MP4 (If supported)</option>
-                <option value="gif">Animated GIF</option>
-              </select>
-            </div>
-            <div class="field">
-              <label class="label" for="video-fps-select">FPS</label>
-              <select id="video-fps-select">
-                <option value="24">24 FPS</option>
-                <option value="30" selected>30 FPS</option>
-                <option value="60">60 FPS</option>
-              </select>
-            </div>
-          </div>
-          <p id="codec-hint" class="tiny-note"></p>
-          <div class="field">
-            <label class="label" for="video-title">Title Overlay (optional)</label>
-            <input id="video-title" class="input-sm" type="text" placeholder="e.g. Clean JS Trick" />
-          </div>
-          <div class="field">
-            <label class="label" for="video-subtitle">Subtitle</label>
-            <input id="video-subtitle" class="input-sm" type="text" placeholder="e.g. 10-second tip" />
-          </div>
-          <div class="two-col">
-            <div class="field">
-              <label class="label" for="video-intro-ms">Intro ms</label>
-              <input id="video-intro-ms" class="input-sm" type="number" min="0" max="4000" step="200" value="0" />
-            </div>
-            <div class="field">
-              <label class="label" for="video-outro-ms">Outro ms</label>
-              <input id="video-outro-ms" class="input-sm" type="number" min="0" max="4000" step="200" value="0" />
-            </div>
-          </div>
-          <div class="field">
-            <label class="label" for="video-margin">Safe Margin <span id="video-margin-val" class="val">64px</span></label>
-            <input id="video-margin" type="range" min="16" max="160" value="64" />
-          </div>
-          <div class="check-grid" id="gif-opts" hidden>
-            <label class="check-row"><input id="gif-loop" type="checkbox" checked /><span>Loop GIF</span></label>
-            <label class="check-row"><input id="gif-transparent" type="checkbox" /><span>Alpha (if Clear bg)</span></label>
-          </div>
-          <button id="export-video-btn" class="btn btn-primary" type="button">Export Animation</button>
-        </div>
-      </details>
-
-      <!-- Watermark & Logo -->
-      <details class="panel-group">
-        <summary>Watermark &amp; Logo</summary>
-        <div class="panel-body">
-          <label class="check-row"><input id="watermark-enabled" type="checkbox" /><span>Show watermark</span></label>
-          <input id="watermark-text" class="input-sm" type="text" value="Made with Flick SnapCode" placeholder="Watermark text" />
-          <div class="two-col">
-            <select id="watermark-pos" aria-label="Watermark position">
-              <option value="bottom-right">Bottom Right</option>
-              <option value="bottom-left">Bottom Left</option>
-              <option value="top-right">Top Right</option>
-            </select>
-            <div class="field">
-              <label class="label" for="watermark-opacity">Opacity</label>
-              <input id="watermark-opacity" type="range" min="0.15" max="1" step="0.05" value="0.65" />
-            </div>
-          </div>
-          <div class="row-gap">
-            <button id="logo-upload-btn" class="btn btn-secondary btn-sm" type="button">Upload Logo</button>
-            <button id="logo-clear-btn" class="btn btn-quiet btn-sm" type="button">Remove</button>
-          </div>
-        </div>
-      </details>
-
-      <!-- Presets & Privacy -->
-      <details class="panel-group">
-        <summary>Presets &amp; Privacy</summary>
-        <div class="panel-body">
-          <div class="row-gap">
-            <input id="preset-name-input" class="input-sm" type="text" placeholder="Preset name..." maxlength="40" />
-            <button id="save-preset-btn" class="btn btn-secondary btn-sm" type="button">Save</button>
-          </div>
-          <div id="saved-presets-list" class="preset-list"></div>
-          <label class="check-row small">
-            <input id="save-draft-toggle" type="checkbox" />
-            <span>Save code draft locally (off by default)</span>
-          </label>
-          <div class="row-gap">
-            <button id="reset-settings-btn" class="btn btn-quiet btn-sm" type="button">Reset UI</button>
-            <button id="clear-data-btn" class="btn btn-danger btn-sm" type="button">Delete Local Data</button>
-          </div>
-        </div>
-      </details>
-    </aside>
   </div>
 
   <!-- EXPORT PROGRESS MODAL -->
@@ -580,7 +558,7 @@
       </div>
       <div class="modal-actions">
         <span id="export-progress-pct" class="val">0%</span>
-        <button id="export-cancel-btn" class="btn btn-danger btn-sm" type="button">Cancel Export</button>
+        <button id="export-cancel-btn" class="btn btn-danger btn-sm" type="button">Cancel</button>
       </div>
     </div>
   </div>
@@ -590,39 +568,37 @@
     <div class="modal-card modal-wide">
       <div class="modal-head">
         <h3 id="help-modal-title">Flick SnapCode 2.0</h3>
-        <button id="help-close-btn" class="btn btn-quiet btn-sm" type="button" aria-label="Close help">✕</button>
+        <button id="help-close-btn" class="btn btn-quiet btn-sm" type="button" aria-label="Close">✕</button>
       </div>
-      <p class="modal-sub">Turn Code Into Visual Stories — a lightweight, zero-backend code screenshot and animation studio.</p>
+      <p class="modal-sub">Turn Code Into Visual Stories — simple, fast, and 100% private in your browser.</p>
 
       <div class="help-grid">
         <div>
-          <h4>Keyboard Shortcuts</h4>
+          <h4>Shortcuts</h4>
           <ul class="help-list">
             <li><kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> Indent / unindent</li>
-            <li><kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd> Undo / Redo</li>
             <li><kbd>Ctrl+F</kbd> Find &amp; replace</li>
-            <li><kbd>Space</kbd> Play/pause (Animation view)</li>
-            <li><kbd>Esc</kbd> Close dialogs &amp; menus</li>
+            <li><kbd>Space</kbd> Play / pause (Animation)</li>
+            <li><kbd>Esc</kbd> Close popups</li>
           </ul>
         </div>
         <div>
-          <h4>Browser Capabilities</h4>
+          <h4>Browser Support</h4>
           <div id="help-capabilities" class="help-caps"></div>
         </div>
       </div>
 
       <div class="help-privacy">
-        <strong>Privacy Guarantee:</strong> Zero login, no backend, and no telemetry. All syntax highlighting, rendering, OCR, video recording, and GIF encoding run locally in your browser.
+        <strong>100% Private:</strong> Zero login, no backend, no tracking. Code, images, OCR, and video exports all run locally on your device.
       </div>
 
       <div class="modal-foot">
         <span>Made by <strong>Flick</strong> • MIT License</span>
-        <a href="https://github.com/Flick-Works/Flick-SnapCode" target="_blank" rel="noopener noreferrer">github.com/Flick-Works/Flick-SnapCode ↗</a>
+        <a href="https://github.com/Flick-Works/Flick-SnapCode" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
     </div>
   </div>
 
-  <!-- Scripts loaded in clean dependency order (file:// and GitHub Pages compatible!) -->
   <script src="js/data.js"></script>
   <script src="js/syntax.js"></script>
   <script src="js/storage.js"></script>

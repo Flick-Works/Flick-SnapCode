@@ -256,15 +256,14 @@
     $("view-templates").hidden = view !== "templates";
     $("view-studio").hidden = view !== "screenshot" && view !== "animation";
     $("left-sidebar").classList.remove("mobile-open");
-    $("right-sidebar").classList.remove("mobile-open");
-    $("mobile-left-toggle").classList.remove("active");
-    $("mobile-right-toggle").classList.remove("active");
+    $("mobile-settings-toggle").classList.remove("active");
+    $("mobile-settings-toggle").textContent = "Customize Settings";
 
     const isAnim = view === "animation";
     $("anim-transport").hidden = !isAnim;
-    $("panel-anim-settings").open = isAnim;
-    $("panel-video-export").open = isAnim;
-    $("panel-screenshot-export").open = !isAnim;
+    $("anim-only-top").hidden = !isAnim;
+    $("more-anim-group").hidden = !isAnim;
+    $("screenshot-only-export").hidden = isAnim;
     $("top-export-btn").textContent = isAnim ? "Export Video" : "Export PNG";
     $("preview-toggle-btn").hidden = isAnim;
 
@@ -283,7 +282,7 @@
   const updateCanvasPreviewMode = (showCanvas) => {
     $("editor-card-wrap").hidden = showCanvas;
     $("canvas-preview-wrap").hidden = !showCanvas;
-    $("preview-toggle-btn").textContent = showCanvas ? "Live Editor" : "Canvas Preview";
+    $("preview-toggle-btn").textContent = showCanvas ? "Edit Code" : "Preview Export";
   };
 
   // ---------- DOM Screenshot Editor Rendering ----------
@@ -568,7 +567,7 @@
 
   const syncControlsFromState = () => {
     document.documentElement.setAttribute("data-ui-theme", state.uiTheme);
-    $("ui-theme-btn").textContent = state.uiTheme === "dark" ? "Light UI" : "Dark UI";
+    $("ui-theme-btn").textContent = state.uiTheme === "dark" ? "Light" : "Dark";
     $("lang-select").value = state.lang;
     syncLangLabel();
     $("theme-select").value = state.themeId;
@@ -999,18 +998,31 @@
       else handleExportPng(false);
     });
 
-    // Mobile drawer toggles
-    $("mobile-left-toggle").addEventListener("click", () => {
+    // Mobile settings drawer toggle
+    $("mobile-settings-toggle").addEventListener("click", () => {
       const open = $("left-sidebar").classList.toggle("mobile-open");
-      $("right-sidebar").classList.remove("mobile-open");
-      $("mobile-left-toggle").classList.toggle("active", open);
-      $("mobile-right-toggle").classList.remove("active");
+      $("mobile-settings-toggle").classList.toggle("active", open);
+      $("mobile-settings-toggle").textContent = open ? "Hide Settings" : "Customize Settings";
     });
-    $("mobile-right-toggle").addEventListener("click", () => {
-      const open = $("right-sidebar").classList.toggle("mobile-open");
-      $("left-sidebar").classList.remove("mobile-open");
-      $("mobile-right-toggle").classList.toggle("active", open);
-      $("mobile-left-toggle").classList.remove("active");
+
+    // Stage "More" tools popover menu
+    const moreBtn = $("more-tools-btn");
+    const moreMenu = $("more-tools-menu");
+    moreBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = moreMenu.hidden;
+      moreMenu.hidden = !willOpen;
+      moreBtn.setAttribute("aria-expanded", String(willOpen));
+    });
+    moreMenu.addEventListener("click", () => {
+      moreMenu.hidden = true;
+      moreBtn.setAttribute("aria-expanded", "false");
+    });
+    document.addEventListener("click", (e) => {
+      if (!$("more-menu-wrap").contains(e.target)) {
+        moreMenu.hidden = true;
+        moreBtn.setAttribute("aria-expanded", "false");
+      }
     });
 
     // Language custom dropdown
@@ -1405,7 +1417,6 @@
         if (forceCanvasInScreenshot) renderCanvasPreview(null);
       });
     });
-    $("export-png-btn").addEventListener("click", () => handleExportPng(false));
     $("copy-png-btn").addEventListener("click", () => handleExportPng(true));
 
     // Animation controls
@@ -1614,6 +1625,8 @@
       if (e.key === "Escape") {
         $("help-modal").hidden = true;
         closeLangMenu();
+        $("more-tools-menu").hidden = true;
+        $("more-tools-btn").setAttribute("aria-expanded", "false");
         $("find-bar").hidden = true;
       } else if (
         e.code === "Space" &&
