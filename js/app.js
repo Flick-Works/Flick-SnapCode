@@ -257,6 +257,8 @@
     $("view-studio").hidden = view !== "screenshot" && view !== "animation";
     $("left-sidebar").classList.remove("mobile-open");
     $("right-sidebar").classList.remove("mobile-open");
+    $("mobile-left-toggle").classList.remove("active");
+    $("mobile-right-toggle").classList.remove("active");
 
     const isAnim = view === "animation";
     $("anim-transport").hidden = !isAnim;
@@ -999,12 +1001,16 @@
 
     // Mobile drawer toggles
     $("mobile-left-toggle").addEventListener("click", () => {
-      $("left-sidebar").classList.toggle("mobile-open");
+      const open = $("left-sidebar").classList.toggle("mobile-open");
       $("right-sidebar").classList.remove("mobile-open");
+      $("mobile-left-toggle").classList.toggle("active", open);
+      $("mobile-right-toggle").classList.remove("active");
     });
     $("mobile-right-toggle").addEventListener("click", () => {
-      $("right-sidebar").classList.toggle("mobile-open");
+      const open = $("right-sidebar").classList.toggle("mobile-open");
       $("left-sidebar").classList.remove("mobile-open");
+      $("mobile-right-toggle").classList.toggle("active", open);
+      $("mobile-left-toggle").classList.remove("active");
     });
 
     // Language custom dropdown
