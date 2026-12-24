@@ -504,8 +504,8 @@
     };
 
     // Scale code generously for large 1080p/vertical canvases while staying readable
-    if (width >= 900 && height >= 700 && state.aspectPreset !== "auto") {
-      const targetScale = isPortrait ? 1.55 : 1.38;
+    if (width >= 900 && height >= 700 && (isAnimated || state.aspectPreset !== "auto")) {
+      const targetScale = isPortrait ? 1.95 : 1.85;
       renderFontSize = Math.round(baseFontSize * targetScale);
       const m = measureWith(renderFontSize);
       const maxFitW = availW - innerPadX * 2 - m.gw;
