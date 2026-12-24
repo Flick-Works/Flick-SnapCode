@@ -20,6 +20,7 @@ A lightweight, zero-framework, **100% client-side** browser studio for creating 
 - **Searchable Language Dropdown** for fast switching.
 - **10 Developer Code Themes**: Dracula, One Dark, GitHub Dark, GitHub Light, Nord, Monokai, Tokyo Night, Catppuccin Mocha, Solarized Dark, and VS Code Dark+ — plus custom color overrides and saving custom themes locally.
 - **6 Programming Font Stacks**: JetBrains Mono, Fira Code, Cascadia Code, IBM Plex Mono, Source Code Pro, and System Mono (with optional opt-in Google Fonts loading).
+- **Text Color Control**: Switch between `Auto (Theme)`, crisp `White`, `Black`, or a `Custom` color picker — synced across editor, preview, PNG, video, and GIF exports.
 - **5 Window Chrome Styles**: macOS, Windows, Minimal, Browser, and Terminal.
 - **Background Studio**: 16 curated presets, solid colors, custom linear & radial gradients with angle control, local background image upload (cover/contain, position, blur), transparent alpha background, and subtle dot/grid/glow pattern overlays.
 - **High-Resolution PNG Export**: 1×, 2×, and 3× scale, Auto Fit or aspect presets (`1:1`, `16:9`, `9:16`, `4:5`, Custom), copy PNG to clipboard, watermark text, and custom logo upload.
@@ -27,11 +28,12 @@ A lightweight, zero-framework, **100% client-side** browser studio for creating 
 
 ### Animation Studio & Export Engine
 - **7 Deterministic Animation Modes**: Character Typing, Smooth Typewriter, Word by Word, Line by Line, Terminal Typing, Cursor Following, and Instant Reveal.
-- **Playback & Timeline**: Play, Pause, Resume, Restart, Stop, interactive timeline scrubbing, speed presets, custom chars/sec, line delay, start delay, end hold, start-from-line, auto-scroll, and loop toggle (`Space` shortcut).
+- **Playback & Timeline**: Play, Pause, Resume, Restart, Stop, interactive timeline scrubbing, YouTube-style speed presets (`0.25×`–`4×`) with continuous zero-pause typing, custom chars/sec slider, start delay, end hold, start-from-line, auto-scroll, and loop toggle (`Space` shortcut).
+- **Auto-Scaled Canvas**: Code windows automatically scale up for crisp readability in 1080p landscape and vertical (`9:16`) Reels/Shorts exports.
 - **Customizable Cursors & Effects**: Vertical bar, block, and underscore cursors with blinking toggle, fade-in, subtle zoom, camera drift, active-line highlight, `$ ` terminal prompt, and soft ending glow.
 - **Social Media Video Presets**: Instagram Reels (`1080×1920`), YouTube Shorts (`1080×1920`), LinkedIn Landscape (`1920×1080`), Square (`1080×1080`), Standard 1080p, and Custom dimensions with safe margins, optional title/subtitle overlays, and intro/outro cards.
 - **Video & GIF Export**:
-  - Native **WebM** recording (`MediaRecorder` + `captureStream`).
+  - Native **WebM** recording using frame-locked `captureStream(0)` + `requestFrame()` to prevent frame drops.
   - Native **MP4** recording when supported by the user's browser (automatically falls back to WebM otherwise).
   - Built-in zero-dependency **GIF89a** encoder (adaptive 256-color palette, LZW compression, looping, optional alpha transparency on clear background, async chunked encoding so the UI stays responsive).
   - Live progress bar, cancel export button, and automatic resource cleanup.
