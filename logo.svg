@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Flick SnapCode Logo">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18191e" />
+      <stop offset="100%" stop-color="#0b0c0f" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a5b4fc" />
+      <stop offset="50%" stop-color="#c084fc" />
+      <stop offset="100%" stop-color="#f472b6" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" stroke="#2e313b" stroke-width="2" />
+  <!-- Camera corner brackets (Snap) -->
+  <path d="M15 22V17a2 2 0 0 1 2-2h5M49 22V17a2 2 0 0 0-2-2h-5M15 42v5a2 2 0 0 0 2 2h5M49 42v5a2 2 0 0 1-2 2h-5" fill="none" stroke="url(#accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Code chevrons (</>) -->
+  <path d="M27 25l-7 7 7 7M37 25l7 7-7 7" fill="none" stroke="#f4f4f5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M33.5 23l-3 18" fill="none" stroke="url(#accent)" stroke-width="2.6" stroke-linecap="round" />
+</svg>
