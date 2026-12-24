@@ -277,6 +277,7 @@
       if (view === "screenshot") updatePreview();
       if (view === "templates") renderTemplates();
     }
+    persistPrefsDebounced();
   };
 
   const updateCanvasPreviewMode = (showCanvas) => {
@@ -1647,5 +1648,8 @@
   syncControlsFromState();
   renderSavedPresets();
   bindEvents();
-  setView("screenshot");
+  const initialView = ["home", "screenshot", "animation", "templates"].includes(state.view)
+    ? state.view
+    : "screenshot";
+  setView(initialView);
 })();

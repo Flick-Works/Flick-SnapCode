@@ -89,6 +89,7 @@
   // Only saves safe UI preferences (never code!) unless draft mode is explicitly enabled
   const savePrefs = (state) => {
     const safePrefs = {
+      view: state.view,
       uiTheme: state.uiTheme,
       themeId: state.themeId,
       fontId: state.fontId,
