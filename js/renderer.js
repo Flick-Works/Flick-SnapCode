@@ -26,10 +26,12 @@
     const startIdx = Math.max(0, Math.min(lines.length - 1, (Number(state.animStartLine) || 1) - 1));
     const introMs = Math.max(0, Number(state.videoIntroDuration) || 0);
     const outroMs = Math.max(0, Number(state.videoOutroDuration) || 0);
-    const initDelay = Math.max(0, Number(state.animInitialDelay) || 0);
+    // Keep typing crisp from character 1 — finish fade-in before line 1 types
+    const fadeDur = 280;
+    const initDelay = Math.max(state.animFadeIn ? fadeDur + 120 : 0, Number(state.animInitialDelay) || 0);
     const endHold = Math.max(200, Number(state.animEndHold) || 1500);
-    const cps = Math.max(4, Number(state.animCps) || 46);
-    const lineDelay = Math.max(0, Number(state.animLineDelay) || 180);
+    const cps = Math.max(4, Number(state.animCps) || 24);
+    const lineDelay = Math.max(0, Number(state.animLineDelay) || 220);
     const mode = state.animMode || "char";
 
     // Characters before startIdx appear immediately

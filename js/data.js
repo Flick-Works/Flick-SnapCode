@@ -359,12 +359,12 @@
   ];
 
   const SPEED_PRESETS = {
-    "very-slow": { label: "Very Slow", cps: 14, lineDelay: 420 },
-    slow: { label: "Slow", cps: 26, lineDelay: 280 },
-    normal: { label: "Normal", cps: 46, lineDelay: 180 },
-    fast: { label: "Fast", cps: 78, lineDelay: 100 },
-    "very-fast": { label: "Very Fast", cps: 130, lineDelay: 55 },
-    custom: { label: "Custom", cps: 46, lineDelay: 180 },
+    "very-slow": { label: "Very Slow", cps: 10, lineDelay: 460 },
+    slow: { label: "Slow", cps: 16, lineDelay: 320 },
+    normal: { label: "Normal", cps: 24, lineDelay: 220 },
+    fast: { label: "Fast", cps: 42, lineDelay: 120 },
+    "very-fast": { label: "Very Fast", cps: 80, lineDelay: 60 },
+    custom: { label: "Custom", cps: 24, lineDelay: 220 },
   };
 
   const SAMPLES = [
@@ -779,9 +779,9 @@ git commit -m "release: Flick SnapCode 2.0"`,
     // Animation studio settings
     animMode: "char",
     animSpeedPreset: "normal",
-    animCps: 46,
-    animLineDelay: 180,
-    animInitialDelay: 400,
+    animCps: 24,
+    animLineDelay: 220,
+    animInitialDelay: 500,
     animEndHold: 1800,
     animStartLine: 1,
     animLoop: true,

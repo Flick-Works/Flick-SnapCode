@@ -129,6 +129,10 @@
               </select>
             </div>
           </div>
+          <div class="field">
+            <label class="label" for="anim-cps">Typing Speed <span id="anim-cps-val" class="val">24</span> chars/s</label>
+            <input id="anim-cps" type="range" min="6" max="120" value="24" />
+          </div>
         </div>
 
         <div class="section">
@@ -332,15 +336,9 @@
       <details class="more-group" id="more-anim-group">
         <summary>Advanced Motion &amp; Titles</summary>
         <div class="panel-body">
-          <div class="two-col">
-            <div class="field">
-              <label class="label" for="anim-cps">Chars/s <span id="anim-cps-val" class="val">46</span></label>
-              <input id="anim-cps" type="range" min="6" max="180" value="46" />
-            </div>
-            <div class="field">
-              <label class="label" for="anim-linedelay">Line ms <span id="anim-linedelay-val" class="val">180</span></label>
-              <input id="anim-linedelay" type="range" min="0" max="800" step="10" value="180" />
-            </div>
+          <div class="field">
+            <label class="label" for="anim-linedelay">Line pause <span id="anim-linedelay-val" class="val">220</span> ms</label>
+            <input id="anim-linedelay" type="range" min="0" max="800" step="10" value="220" />
           </div>
           <div class="two-col">
             <div class="field">
