@@ -573,6 +573,8 @@
     syncLangLabel();
     $("theme-select").value = state.themeId;
     $("font-select").value = state.fontId;
+    $("font-color-mode").value = state.fontColorMode || "auto";
+    $("font-color-picker").value = state.fontColorCustom || "#ffffff";
     $("google-fonts-toggle").checked = Boolean(state.loadGoogleFonts);
     $("fontsize-range").value = state.fontSize;
     $("fontsize-val").textContent = `${state.fontSize}px`;
@@ -1049,6 +1051,18 @@
     });
     $("font-select").addEventListener("change", (e) => {
       state.fontId = e.target.value;
+      updatePreview();
+      persistPrefsDebounced();
+    });
+    $("font-color-mode").addEventListener("change", (e) => {
+      state.fontColorMode = e.target.value;
+      updatePreview();
+      persistPrefsDebounced();
+    });
+    $("font-color-picker").addEventListener("input", (e) => {
+      state.fontColorMode = "custom";
+      state.fontColorCustom = e.target.value;
+      $("font-color-mode").value = "custom";
       updatePreview();
       persistPrefsDebounced();
     });

@@ -749,6 +749,8 @@ git commit -m "release: Flick SnapCode 2.0"`,
     fontId: "jetbrains",
     fontSize: 15,
     lineHeight: 1.65,
+    fontColorMode: "auto", // auto | white | black | custom
+    fontColorCustom: "#ffffff",
     showLineNumbers: true,
     showHeader: true,
     windowStyle: "macos",
@@ -835,7 +837,22 @@ git commit -m "release: Flick SnapCode 2.0"`,
       CODE_THEMES[state.themeId] ||
       customThemes.find((t) => t.id === state.themeId) ||
       CODE_THEMES["tokyo-night"];
-    return Object.assign({}, base, state.customThemeOverrides || {});
+    const merged = Object.assign({}, base, state.customThemeOverrides || {});
+    const mode = state.fontColorMode || "auto";
+    if (mode === "white") {
+      merged.fg = "#ffffff";
+      merged.punct = "#f1f5f9";
+      merged.cursor = "#ffffff";
+    } else if (mode === "black") {
+      merged.fg = "#0f172a";
+      merged.punct = "#1e293b";
+      merged.cursor = "#0f172a";
+    } else if (mode === "custom" && state.fontColorCustom) {
+      merged.fg = state.fontColorCustom;
+      merged.punct = state.fontColorCustom;
+      merged.cursor = state.fontColorCustom;
+    }
+    return merged;
   };
 
   NS.getFont = (fontId) => FONTS.find((f) => f.id === fontId) || FONTS[0];

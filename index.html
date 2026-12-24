@@ -201,6 +201,19 @@
           <label class="label" for="filename-input">Title</label>
           <input id="filename-input" class="input-mono" type="text" value="greeting.js" spellcheck="false" placeholder="filename" />
         </div>
+
+        <div class="field">
+          <label class="label" for="font-color-mode">Text Color</label>
+          <div class="row-gap">
+            <select id="font-color-mode" aria-label="Text color mode">
+              <option value="auto">Auto (Theme)</option>
+              <option value="white">White</option>
+              <option value="black">Black</option>
+              <option value="custom">Custom</option>
+            </select>
+            <input id="font-color-picker" type="color" value="#ffffff" title="Custom text color" aria-label="Custom text color" />
+          </div>
+        </div>
       </div>
 
       <div class="section">
