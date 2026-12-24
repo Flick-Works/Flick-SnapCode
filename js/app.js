@@ -1650,6 +1650,6 @@
   bindEvents();
   const initialView = ["home", "screenshot", "animation", "templates"].includes(state.view)
     ? state.view
-    : "screenshot";
+    : "home";
   setView(initialView);
 })();

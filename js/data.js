@@ -739,7 +739,7 @@ git commit -m "release: Flick SnapCode 2.0"`,
   ];
 
   const DEFAULT_STATE = {
-    view: "screenshot", // home | screenshot | animation | templates
+    view: "home", // home | screenshot | animation | templates
     uiTheme: "dark",
     code: SAMPLES[0].code,
     lang: "javascript",
