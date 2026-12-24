@@ -548,27 +548,44 @@ kbd { font-family: var(--mono); font-size: 11px; padding: 2px 5px; border-radius
 
 /* ---------- Responsive Mobile ---------- */
 @media (max-width: 860px) {
-  .topbar { height: auto; padding: 10px 12px; gap: 8px; flex-wrap: wrap; }
+  .topbar {
+    position: static;
+    height: auto;
+    padding: 10px 12px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
   .topbar-right .btn { padding: 6px 10px; font-size: 12px; }
   #help-btn { display: none; }
   .main-nav { order: 3; width: 100%; }
   .nav-tab { flex: 1; padding: 7px 6px; font-size: 12px; text-align: center; }
 
   .studio-layout { display: flex; flex-direction: column; min-height: 0; }
-  .canvas-stage { order: 1; overflow: visible; flex-shrink: 0; }
+
+  /* Keep preview pinned at top while scrolling controls on mobile */
+  .canvas-stage {
+    order: 1;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    overflow: visible;
+    flex-shrink: 0;
+  }
 
   .stage-toolbar { padding: 8px 10px; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
   .stage-toolbar::-webkit-scrollbar { display: none; }
   .toolbar-group { flex-shrink: 0; }
   .status { display: none; }
 
-  .stage-viewport { padding: 14px 12px; min-height: 0; align-items: stretch; overflow: visible; flex-shrink: 0; }
+  .stage-viewport { padding: 12px; min-height: 0; max-height: 44vh; align-items: center; overflow: auto; flex-shrink: 0; }
   .editor-card-wrap { width: 100%; }
-  .card-bg { min-width: 0; width: 100%; padding: 14px !important; border-radius: 14px; }
+  .card-bg { min-width: 0; width: 100%; padding: 12px !important; border-radius: 12px; }
   .window-frame { width: 100%; }
-  .code-wrap { padding: 12px 10px; font-size: 12.5px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .code-wrap { padding: 10px; font-size: 12px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .editor-stack { min-width: 0; width: 100%; }
-  .canvas-preview-wrap canvas { max-height: 58vh; }
+  .canvas-preview-wrap canvas { max-height: 36vh; }
 
   .transport-bar { padding: 10px 12px; }
   .transport-btns { width: 100%; }
