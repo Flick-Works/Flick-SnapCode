@@ -30,8 +30,8 @@
     const fadeDur = 280;
     const initDelay = Math.max(state.animFadeIn ? fadeDur + 120 : 0, Number(state.animInitialDelay) || 0);
     const endHold = Math.max(200, Number(state.animEndHold) || 1500);
-    const cps = Math.max(4, Number(state.animCps) || 24);
-    const lineDelay = Math.max(0, Number(state.animLineDelay) || 220);
+    const cps = Math.max(4, Number(state.animCps) || 20);
+    const lineDelay = state.animLineDelay !== undefined ? Math.max(0, Number(state.animLineDelay)) : 0;
     const mode = state.animMode || "char";
 
     // Characters before startIdx appear immediately

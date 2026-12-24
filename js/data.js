@@ -359,14 +359,14 @@
   ];
 
   const SPEED_PRESETS = {
-    "0.25x": { label: "0.25× (Very Slow)", cps: 6, lineDelay: 700 },
-    "0.5x": { label: "0.5× (Slow)", cps: 12, lineDelay: 420 },
-    "1x": { label: "1× (Normal)", cps: 24, lineDelay: 220 },
-    "1.5x": { label: "1.5×", cps: 36, lineDelay: 150 },
-    "2x": { label: "2× (Fast)", cps: 48, lineDelay: 110 },
-    "3x": { label: "3×", cps: 72, lineDelay: 75 },
-    "4x": { label: "4× (Very Fast)", cps: 96, lineDelay: 55 },
-    custom: { label: "Custom", cps: 24, lineDelay: 220 },
+    "0.25x": { label: "0.25× (Very Slow)", cps: 5, lineDelay: 0 },
+    "0.5x": { label: "0.5× (Slow)", cps: 10, lineDelay: 0 },
+    "1x": { label: "1× (Normal)", cps: 20, lineDelay: 0 },
+    "1.5x": { label: "1.5×", cps: 30, lineDelay: 0 },
+    "2x": { label: "2× (Fast)", cps: 40, lineDelay: 0 },
+    "3x": { label: "3×", cps: 60, lineDelay: 0 },
+    "4x": { label: "4× (Very Fast)", cps: 80, lineDelay: 0 },
+    custom: { label: "Custom", cps: 20, lineDelay: 0 },
   };
 
   const SAMPLES = [
@@ -781,8 +781,8 @@ git commit -m "release: Flick SnapCode 2.0"`,
     // Animation studio settings
     animMode: "char",
     animSpeedPreset: "1x",
-    animCps: 24,
-    animLineDelay: 220,
+    animCps: 20,
+    animLineDelay: 0,
     animInitialDelay: 500,
     animEndHold: 1800,
     animStartLine: 1,
