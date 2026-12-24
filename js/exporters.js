@@ -111,18 +111,19 @@
     const schedule = NS.Renderer.buildAnimationSchedule(state.code, state);
     const totalMs = Math.max(500, schedule.totalDuration);
 
-    const stream = canvas.captureStream(fps);
+    const stream = canvas.captureStream(0);
+    const videoTrack = stream.getVideoTracks()[0];
     const chunks = [];
-    const videoBitsPerSecond = width * height >= 1920 * 1080 ? 8_000_000 : 5_000_000;
+    const videoBitsPerSecond = width * height >= 1920 * 1080 ? 5_000_000 : 3_000_000;
     const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond });
 
-    let rafId = null;
+    let timerId = null;
     let cancelled = false;
 
     const cleanup = () => {
-      if (rafId !== null) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
+      if (timerId !== null) {
+        clearTimeout(timerId);
+        timerId = null;
       }
       stream.getTracks().forEach((t) => t.stop());
     };
@@ -158,31 +159,48 @@
         resolve({ blob, ext, mime, width, height, fps, durationMs: totalMs, usedFallback: requested === "mp4" && ext !== "mp4" });
       };
 
+      const frameInterval = 1000 / fps;
+      const totalFrames = Math.max(2, Math.ceil(totalMs / frameInterval));
+      let frameIdx = 0;
+
       // Paint initial frame before starting recorder so frame 0 is sharp
       const frame0 = NS.Renderer.sampleSchedule(schedule, 0);
       NS.Renderer.renderScene(ctx, state, { width, height, scale: 1, animFrame: frame0, customThemes, assets });
 
-      recorder.start(250);
-      const startTime = performance.now();
+      recorder.start();
+      if (videoTrack && typeof videoTrack.requestFrame === "function") {
+        videoTrack.requestFrame();
+      }
 
-      const step = (now) => {
+      const renderNextFrame = () => {
         if (cancelled) return;
-        const elapsed = now - startTime;
-        const frame = NS.Renderer.sampleSchedule(schedule, elapsed);
+        frameIdx++;
+        const simTime = Math.min(totalMs, frameIdx * frameInterval);
+        const frame = NS.Renderer.sampleSchedule(schedule, simTime);
         NS.Renderer.renderScene(ctx, state, { width, height, scale: 1, animFrame: frame, customThemes, assets });
 
-        if (onProgress) onProgress(Math.min(1, elapsed / totalMs), `Rendering ${ext.toUpperCase()}...`);
+        if (videoTrack && typeof videoTrack.requestFrame === "function") {
+          videoTrack.requestFrame();
+        }
 
-        if (elapsed >= totalMs) {
-          setTimeout(() => {
+        if (onProgress) {
+          onProgress(
+            Math.min(1, frameIdx / totalFrames),
+            `Rendering ${ext.toUpperCase()} (${frameIdx}/${totalFrames})...`
+          );
+        }
+
+        if (frameIdx >= totalFrames) {
+          timerId = setTimeout(() => {
             if (!cancelled && recorder.state !== "inactive") recorder.stop();
-          }, 80);
+          }, 120);
           return;
         }
-        rafId = requestAnimationFrame(step);
+
+        timerId = setTimeout(renderNextFrame, frameInterval);
       };
 
-      rafId = requestAnimationFrame(step);
+      timerId = setTimeout(renderNextFrame, frameInterval);
     });
   };
 
